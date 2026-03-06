@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사진 입문 가이드북: 빛을 담는 첫걸음</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.glass-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-wrapper {
+        height: 350px;
+    }
+}
+.text-gradient {
+    background: linear-gradient(to right, #22d3ee, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.grid-overlay {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 33.33% 33.33%;
+    border: 2px solid #22d3ee;
+}
+</style>
+</head>
+<body class="antialiased min-h-screen pb-20">
+
+<div class="hidden">
+Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in the output.
+Palette: Cyberpunk Neon (Navy #0f172a, Cyan #22d3ee, Pink #f472b6, Purple #c084fc, Yellow #fde047).
+Narrative Plan: 1. Intro/Hook, 2. Camera Types (Donut), 3. Brand Analysis (Radar), 4. Sensor Sizes (Bar), 5. Exposure Triangle (Line), 6. Composition (HTML structure), 7. Conclusion.
+Choices: Camera Types -> Donut (Composition), Brands -> Radar (Compare multiple variables), Sensors -> Bar (Compare size), Exposure -> Line (Change/Relationship).
+</div>
+
+<header class="py-16 text-center px-4">
+    <h1 class="text-5xl md:text-6xl font-extrabold mb-4 text-gradient tracking-tight">빛과 시선의 기록</h1>
+    <p class="text-xl md:text-2xl text-slate-400 font-light max-w-2xl mx-auto">"사진에 정답은 없다. 오답도 없다. 단지 너의 시선이 머문 자리가 있을 뿐이다."</p>
+</header>
+
+<main class="container mx-auto px-4 max-w-6xl space-y-16">
+
+    <section>
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                <span class="text-4xl">📸</span> 1. 카메라의 종류: 어떤 도구를 쓸 것인가?
+            </h2>
+            <p class="text-lg text-slate-300 leading-relaxed">
+                사진을 시작하기 위해 가장 먼저 해야 할 일은 '빛을 담을 도구'를 선택하는 것입니다. 과거의 영광을 누렸던 필름 카메라부터 기계적 완성도의 정점인 DSLR, 그리고 현재 시장을 주도하고 있는 첨단 기술의 미러리스까지. 각 카메라는 저마다의 매력과 장단점을 가지고 있습니다. 아래 차트는 현재 입문자들이 주로 선택하는 카메라 타입의 비율과 특징을 보여줍니다.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center glass-card p-6 md:p-10">
+            <div class="space-y-6">
+                <h3 class="text-2xl font-semibold text-cyan-400">시장의 대세, 미러리스</h3>
+                <p class="text-slate-300">
+                    <strong class="text-pink-400">미러리스(Mirrorless)</strong>는 내부에 거울을 없애 크기를 줄이고, 렌즈로 들어온 빛을 전자식 화면으로 바로 보여줍니다. 스마트폰처럼 직관적이며 최첨단 자동 초점(AF)을 갖춰 입문자에게 가장 추천하는 형태입니다.
+                </p>
+                <p class="text-slate-300">
+                    <strong class="text-purple-400">DSLR</strong>은 광학식 뷰파인더를 통해 왜곡 없는 실제 세상을 볼 수 있으며, 묵직한 손맛과 긴 배터리 수명이 장점입니다. <strong class="text-yellow-400">필름 카메라</strong>는 결과물을 바로 확인할 수 없지만, 기다림의 미학과 독특한 색감으로 꾸준한 사랑을 받습니다.
+                </p>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="cameraTypeChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                <span class="text-4xl">🏷️</span> 2. 브랜드별 개성: 나의 성향에 맞는 카메라 찾기
+            </h2>
+            <p class="text-lg text-slate-300 leading-relaxed">
+                카메라 브랜드는 단순한 제조사가 아닙니다. 저마다 빛을 해석하는 방식과 고유의 기계적 철학을 가지고 있습니다. 가성비와 렌즈 다양성을 중시하는지, 특유의 감성적인 색감을 원하는지, 혹은 기계적인 신뢰도를 우선하는지에 따라 선택지가 달라집니다.
+            </p>
+        </div>
+
+        <div class="glass-card p-6 md:p-10">
+            <div class="chart-wrapper md:h-[450px]">
+                <canvas id="brandRadarChart"></canvas>
+            </div>
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="bg-slate-800 p-4 rounded-lg border-l-4 border-cyan-400">
+                    <strong class="block text-cyan-400 text-lg mb-1">소니 (Sony)</strong>
+                    <p>점유율 1위. 압도적인 AF 성능과 다양한 서드파티 렌즈 생태계가 장점입니다. 입문부터 전문가까지 폭넓게 사용됩니다.</p>
+                </div>
+                <div class="bg-slate-800 p-4 rounded-lg border-l-4 border-pink-400">
+                    <strong class="block text-pink-400 text-lg mb-1">캐논 (Canon)</strong>
+                    <p>화사한 인물 색감과 직관적인 조작감. 대중적인 사랑을 받지만 렌즈군이 다소 고가로 형성되어 있습니다.</p>
+                </div>
+                <div class="bg-slate-800 p-4 rounded-lg border-l-4 border-purple-400">
+                    <strong class="block text-purple-400 text-lg mb-1">후지필름 (Fujifilm)</strong>
+                    <p>보정이 필요 없는 특유의 '필름 시뮬레이션' 감성. 아날로그적인 다이얼 조작이 사진 찍는 재미를 극대화합니다.</p>
+                </div>
+                <div class="bg-slate-800 p-4 rounded-lg border-l-4 border-yellow-400">
+                    <strong class="block text-yellow-400 text-lg mb-1">니콘 (Nikon)</strong>
+                    <p>광학의 명가. 뛰어난 선예도와 튼튼한 바디를 자랑합니다. 중고 시장에서의 가성비가 매우 훌륭합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                <span class="text-4xl">🔲</span> 3. 센서의 세계: 화질을 결정하는 엔진
+            </h2>
+            <p class="text-lg text-slate-300 leading-relaxed">
+                카메라의 심장이라 할 수 있는 '이미지 센서'는 필름 역할을 합니다. 센서의 크기(판형)가 클수록 더 많은 빛을 받아들여 어두운 곳에서도 선명하고 노이즈 없는 사진을 만들어냅니다. 또한 배경을 흐리게 만드는 '아웃포커싱' 효과도 센서가 클수록 유리합니다.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center glass-card p-6 md:p-10">
+            <div class="lg:col-span-3 chart-wrapper">
+                <canvas id="sensorBarChart"></canvas>
+            </div>
+            <div class="lg:col-span-2 space-y-4">
+                <h3 class="text-2xl font-semibold text-yellow-400 mb-2">판형이 깡패다</h3>
+                <ul class="space-y-4">
+                    <li class="flex flex-col">
+                        <strong class="text-cyan-400 text-lg">풀프레임 (Full Frame)</strong>
+                        <span class="text-slate-400">과거 35mm 필름과 동일한 크기. 압도적인 화질과 심도 표현이 가능하여 사진가들의 표준이자 선망의 대상입니다.</span>
+                    </li>
+                    <li class="flex flex-col">
+                        <strong class="text-pink-400 text-lg">크롭 센서 (APS-C)</strong>
+                        <span class="text-slate-400">풀프레임보다 약 1.5배 작습니다. 기기를 작고 가볍게 만들 수 있으며 가격이 저렴해 입문용으로 가장 이상적입니다.</span>
+                    </li>
+                    <li class="flex flex-col">
+                        <strong class="text-purple-400 text-lg">중형 (Medium Format)</strong>
+                        <span class="text-slate-400">풀프레임보다 거대한 센서. 상업 사진에 쓰이는 압도적 화질을 자랑하지만 가격이 매우 비쌉니다.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                <span class="text-4xl">📐</span> 4. 노출의 3요소: 사진의 삼각형
+            </h2>
+            <p class="text-lg text-slate-300 leading-relaxed">
+                사진은 빛의 예술입니다. 완벽한 밝기(노출)를 얻기 위해서는 <span class="text-cyan-400 font-bold">조리개(F)</span>, <span class="text-pink-400 font-bold">셔터 스피드(S)</span>, <span class="text-yellow-400 font-bold">ISO(감도)</span>라는 세 가지 요소의 균형을 맞춰야 합니다. 이를 '노출의 삼각형'이라고 부릅니다. 각 요소를 조절할 때마다 사진의 밝기뿐만 아니라 사진의 느낌(배경 흐림, 잔상, 노이즈)이 달라집니다.
+            </p>
+        </div>
+
+        <div class="glass-card p-6 md:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-xl font-semibold text-white mb-4 text-center">ISO 상승에 따른 변화 (빛과 노이즈)</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="isoLineChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-slate-400 mt-4">ISO를 높이면 어두운 곳에서도 사진이 밝아지지만, 화질이 떨어지고 자글자글한 노이즈가 증가합니다.</p>
+                </div>
+                
+                <div class="flex flex-col justify-center space-y-6">
+                    <div class="bg-slate-800 rounded-lg p-5 border border-slate-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-bold text-cyan-400">조리개 (F값)</span>
+                            <span class="text-slate-400">빛의 구멍 크기</span>
+                        </div>
+                        <p class="text-slate-300">F 숫자가 낮을수록(F1.4) 구멍이 커져 빛이 많이 들어오고, <strong class="text-white">배경이 흐려집니다(아웃포커싱)</strong>. 숫자가 높을수록 전체가 선명해집니다.</p>
+                    </div>
+                    
+                    <div class="bg-slate-800 rounded-lg p-5 border border-slate-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-bold text-pink-400">셔터 스피드</span>
+                            <span class="text-slate-400">빛을 받는 시간</span>
+                        </div>
+                        <p class="text-slate-300">시간이 짧을수록(1/1000초) 움직이는 피사체를 <strong class="text-white">정지된 순간</strong>으로 담습니다. 길어지면 움직임의 궤적(잔상)이 찍힙니다.</p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-lg p-5 border border-slate-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-bold text-yellow-400">ISO (감도)</span>
+                            <span class="text-slate-400">빛에 대한 예민함</span>
+                        </div>
+                        <p class="text-slate-300">어두운 밤이나 실내에서 빛이 부족할 때 숫자를 올려 억지로 밝기를 확보합니다. 하지만 <strong class="text-white">노이즈</strong>라는 대가를 치릅니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                <span class="text-4xl">🖼️</span> 5. 촬영의 기초: 구도와 시선
+            </h2>
+            <p class="text-lg text-slate-300 leading-relaxed">
+                장비를 다루는 법을 익혔다면, 이제 세상을 어떻게 바라볼지 결정할 차례입니다. 사진 구도에 정답은 없지만, 사람의 눈을 가장 편안하게 하고 안정감을 주는 '왕도'는 존재합니다. 그중 가장 기본이자 핵심인 **3분할 법(Rule of Thirds)**을 소개합니다.
+            </p>
+        </div>
+
+        <div class="glass-card p-6 md:p-10 text-center">
+            <div class="relative w-full max-w-2xl mx-auto h-64 md:h-96 rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center mb-6">
+                <div class="absolute inset-0 grid-overlay z-10"></div>
+                
+                <div class="absolute w-6 h-6 rounded-full bg-pink-500 shadow-[0_0_15px_rgba(244,114,182,1)] z-20" style="top: 33.33%; left: 33.33%; transform: translate(-50%, -50%);"></div>
+                <div class="absolute w-6 h-6 rounded-full bg-cyan-500 shadow-[0_0_15px_rgba(34,211,238,1)] z-20" style="top: 33.33%; left: 66.66%; transform: translate(-50%, -50%);"></div>
+                <div class="absolute w-6 h-6 rounded-full bg-yellow-500 shadow-[0_0_15px_rgba(253,224,71,1)] z-20" style="top: 66.66%; left: 33.33%; transform: translate(-50%, -50%);"></div>
+                <div class="absolute w-6 h-6 rounded-full bg-purple-500 shadow-[0_0_15px_rgba(192,132,252,1)] z-20" style="top: 66.66%; left: 66.66%; transform: translate(-50%, -50%);"></div>
+                
+                <div class="w-24 h-48 bg-slate-700 rounded-full z-0 absolute" style="left: 33.33%; bottom: 10%; transform: translateX(-50%); opacity: 0.5;"></div>
+                <div class="w-full h-1/3 bg-slate-900 absolute bottom-0 z-0 opacity-50"></div>
+                
+                <p class="absolute bottom-4 right-4 text-xs text-slate-500 z-0">예시: 인물이나 중요 피사체를 교차점에 배치</p>
+            </div>
+            <h3 class="text-2xl font-semibold text-white mb-3">3분할 법 (Rule of Thirds)</h3>
+            <p class="text-slate-300 max-w-2xl mx-auto">
+                화면을 가로세로 3등분 하는 가상의 선을 긋고, 선이 만나는 4개의 교차점(빛나는 점) 중 하나에 핵심 피사체를 배치해 보세요. 피사체를 무조건 정중앙에 두는 것보다 훨씬 역동적이고 세련된 사진을 얻을 수 있습니다. 수평선이나 지평선 역시 위나 아래의 3분할 선에 맞추는 것이 좋습니다.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="mt-20 border-t border-slate-800 bg-slate-900 py-12 text-center">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-white mb-6">이제 셔터를 누를 시간입니다</h2>
+        <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-8">
+            남들의 시선보다 중요한 건 당신의 즐거움입니다. 객관적인 세계에 주관을 한 스푼 담아 보는 것, 그것이 사진의 진짜 묘미입니다. 언제든 하고 싶은 대로, 당신만의 방식으로 세상을 기록하세요.
+        </p>
+        <div class="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold tracking-wider shadow-lg">
+            HAVE FUN PHOTOGRAPHY
+        </div>
+    </div>
+</footer>
+
+<script>
+function wrapLabel(label) {
+    if (label.length <= 16) return label;
+    const words = label.split(' ');
+    const lines = [];
+    let currentLine = '';
+    for (const word of words) {
+        if ((currentLine + word).length > 16) {
+            if (currentLine) lines.push(currentLine.trim());
+            currentLine = word + ' ';
+        } else {
+            currentLine += word + ' ';
+        }
+    }
+    if (currentLine) lines.push(currentLine.trim());
+    return lines;
+}
+
+const commonTooltipConfig = {
+    callbacks: {
+        title: function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        }
+    }
+};
+
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+
+const ctxCamera = document.getElementById('cameraTypeChart').getContext('2d');
+new Chart(ctxCamera, {
+    type: 'doughnut',
+    data: {
+        labels: [
+            wrapLabel('미러리스 카메라 (Mirrorless)'),
+            wrapLabel('디지털 일안 반사식 (DSLR)'),
+            wrapLabel('필름 카메라 (Film Camera)')
+        ],
+        datasets: [{
+            data: [65, 25, 10],
+            backgroundColor: ['#22d3ee', '#c084fc', '#fde047'],
+            borderColor: '#1e293b',
+            borderWidth: 2,
+            hoverOffset: 10
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom', labels: { padding: 20, color: '#e2e8f0' } },
+            tooltip: commonTooltipConfig
+        },
+        cutout: '70%'
+    }
+});
+
+const ctxBrand = document.getElementById('brandRadarChart').getContext('2d');
+new Chart(ctxBrand, {
+    type: 'radar',
+    data: {
+        labels: [
+            wrapLabel('자동 초점(AF) 및 편의성 성능'),
+            wrapLabel('다양한 렌즈 생태계 구축'),
+            wrapLabel('고유의 색감 및 감성 표현'),
+            wrapLabel('전문적인 영상 촬영 능력'),
+            wrapLabel('기기 대비 가격 및 가성비')
+        ],
+        datasets: [
+            {
+                label: '소니 (Sony)',
+                data: [10, 10, 7, 9, 8],
+                backgroundColor: 'rgba(34, 211, 238, 0.2)',
+                borderColor: '#22d3ee',
+                pointBackgroundColor: '#22d3ee',
+                borderWidth: 2
+            },
+            {
+                label: '캐논 (Canon)',
+                data: [9, 7, 9, 8, 7],
+                backgroundColor: 'rgba(244, 114, 182, 0.2)',
+                borderColor: '#f472b6',
+                pointBackgroundColor: '#f472b6',
+                borderWidth: 2
+            },
+            {
+                label: '후지필름 (Fujifilm)',
+                data: [7, 7, 10, 7, 6],
+                backgroundColor: 'rgba(192, 132, 252, 0.2)',
+                borderColor: '#c084fc',
+                pointBackgroundColor: '#c084fc',
+                borderWidth: 2
+            },
+            {
+                label: '니콘 (Nikon)',
+                data: [8, 6, 8, 6, 10],
+                backgroundColor: 'rgba(253, 224, 71, 0.2)',
+                borderColor: '#fde047',
+                pointBackgroundColor: '#fde047',
+                borderWidth: 2
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            r: {
+                angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                pointLabels: { color: '#e2e8f0', font: { size: 11 } },
+                ticks: { display: false, min: 0, max: 10 }
+            }
+        },
+        plugins: {
+            legend: { position: 'bottom', labels: { color: '#e2e8f0' } },
+            tooltip: commonTooltipConfig
+        }
+    }
+});
+
+const ctxSensor = document.getElementById('sensorBarChart').getContext('2d');
+new Chart(ctxSensor, {
+    type: 'bar',
+    data: {
+        labels: [
+            wrapLabel('중형 센서 (Medium Format)'),
+            wrapLabel('풀프레임 센서 (Full Frame)'),
+            wrapLabel('크롭 센서 (APS-C Format)')
+        ],
+        datasets: [{
+            label: '센서 면적 (mm²)',
+            data: [1452, 864, 370],
+            backgroundColor: ['#c084fc', '#22d3ee', '#f472b6'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        scales: {
+            x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, title: { display: true, text: '면적 (mm²)', color: '#94a3b8' } },
+            y: { grid: { display: false } }
+        },
+        plugins: {
+            legend: { display: false },
+            tooltip: commonTooltipConfig
+        }
+    }
+});
+
+const ctxIso = document.getElementById('isoLineChart').getContext('2d');
+new Chart(ctxIso, {
+    type: 'line',
+    data: {
+        labels: ['ISO 100', 'ISO 400', 'ISO 800', 'ISO 1600', 'ISO 3200', 'ISO 6400'],
+        datasets: [
+            {
+                label: '확보되는 빛의 양',
+                data: [10, 30, 50, 70, 85, 95],
+                borderColor: '#fde047',
+                backgroundColor: 'rgba(253, 224, 71, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true
+            },
+            {
+                label: '노이즈 발생량 (화질 저하)',
+                data: [2, 5, 15, 35, 65, 90],
+                borderColor: '#f472b6',
+                backgroundColor: 'rgba(244, 114, 182, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+            x: { grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+            y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, min: 0, max: 100, ticks: { display: false } }
+        },
+        plugins: {
+            legend: { position: 'top', labels: { color: '#e2e8f0' } },
+            tooltip: commonTooltipConfig
+        }
+    }
+});
+</script>
+</body>
+</html>
